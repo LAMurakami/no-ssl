@@ -1,0 +1,10 @@
+#!/usr/bin/perl
+
+use LAM::LAM qw(displaySource htmlHead menuBar);           # Lexicon Abstact Map
+use CGI qw(:all);                               # CGI - Load standard functions.
+use strict;                            # Force me to use strict variable syntax.
+use warnings;                                             # Enable all warnings.
+LAM::displaySource(                   # Display source, rlog, etc. if requested.
+"https://gitlab.com/aws-lam/no-ssl/-/blob/master/html/Public/Scripts/Test-2.cgi-pl");
+
+print LAM::htmlHead(), "\n", center(LAM::menuBar()),"\n", end_html,"\n";

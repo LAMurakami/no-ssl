@@ -1,0 +1,21 @@
+#!/usr/bin/perl
+
+use LAM::LAM qw(displayError displaySource checkSSL);
+use LAM::Multicount qw(webPageCounter);
+use CGI qw(:all);
+use strict;     # Force me to use strict variable syntax.
+
+LAM::displaySource(                   # Display source, rlog, etc. if requested.
+"https://gitlab.com/aws-lam/no-ssl/-/blob/master/html/Public/Scripts/SSL.cgi-pl");
+
+{LAM::checkSSL(); # Display this content only if SSL is being used.
+
+my $URL = $ENV{SERVER_NAME} . $ENV{REQUEST_URI};
+my $unSecureURL = '<a href="http://' . $URL . '">http://' . $URL .'</a>';
+my $secureURL = '<a href="https://' . $URL . '">https://' . $URL .'</a>';
+my $sourceURL = '<a href="https://' . $URL . '?source">https://' . $URL
+	. '?source</a>';
+my $text = "Source: $sourceURL" . "<br>Error: $unSecureURL" . '<br>' .
+	Multicount::webPageCounter();
+LAM::displayError(center('HTTPS on.'), "\n$secureURL\n", 1, $text, 1,
+	'HTTPS on.');}

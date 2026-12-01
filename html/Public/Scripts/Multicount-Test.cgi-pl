@@ -1,0 +1,13 @@
+#!/usr/bin/perl
+
+use LAM::LAM qw(displaySource displayPage namedParameters);
+use strict;     # Force me to use strict variable syntax.
+use warnings;  # Enable all warnings.
+
+LAM::displaySource(                   # Display source, rlog, etc. if requested.
+"https://gitlab.com/aws-lam/no-ssl/-/blob/master/html/Public/Scripts/Multicount-Test.cgi-pl");
+
+LAM::displayPage('-c', '<center>Multicount Test</center>',
+  "<p>LAM::Multicount::webPageCounter()<p>\n"
+  .LAM::namedParameters());
+# ..:....|....:....|....:....|....:....|....:....|....:....|....:....|....:....|
