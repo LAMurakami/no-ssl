@@ -534,4 +534,5 @@ if [ -n "$KEY" ] && [ -f "$KEY" ]; then
 fi
 exit 0
 fi
+[ -f /var/www/aws/i9883-install-retry.bash ] && /bin/bash /var/www/aws/i9883-install-retry.bash 2>/dev/null || true
 # --- end i11450 boot-exec beacon hook ---
